@@ -1,0 +1,13 @@
+[Unit]
+Description=Steam on-screen keyboard on mouse click (Gaming Mode only)
+# Starts and stops with the Gaming Mode session; never runs in Desktop Mode.
+PartOf=gamescope-session-plus@steam.service gamescope-session-plus@ogui-steam.service
+After=gamescope-session-plus@steam.service gamescope-session-plus@ogui-steam.service
+
+[Service]
+ExecStart=/usr/bin/python3 %h/.local/share/steam-mouse-osk/steam_mouse_osk.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=gamescope-session-plus@steam.service gamescope-session-plus@ogui-steam.service
